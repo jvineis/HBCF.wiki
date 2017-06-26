@@ -29,8 +29,24 @@ Finish this step by concatenating the EXISTING and NEW allele files
 
 ### Step 5 - Collect the fasta file for each of the new genes in ALLELE_PAIRS.txt
 [HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for the each of the positions in the ALLELE_PAIRS.txt file corresponding to new genes.  I keep these in a separate directory within the MBL servers /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA 
+You also need to make a list of the fasta file names like this 
+**ls *.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt**
 
 ### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
 **cut –f 1 –d “_” NEW_ALLELES.txt | sort | uniq | sed ‘s/…$/001/g’ > PETIDES_TO_RETRIEVE.txt**
-the use this script to 
+Then use [mu-export_contig_by_defline_id.py](https://github.com/jvineis/my_sequence_utilities/blob/master/mu-export_contig_by_defline_id.py) to get the peptide sequence of each of the unpaired (newly paired) alleles.
+**For i in `cat PEPTIDES_TO_RETRIEVE.txt`; do python ~/scripts/mu-export-contigs-by-defline.py $i; done
+** 
+I keep these peptide sequences in a separate directory here 
+/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/PEP
+
+### Step 7 - Create a bash script to run genewise 
+[HBCF-create_bash_for_genewise.py](https://github.com/jvineis/HBCF/blob/master/HBCF-create_bash_for_genewise.py) 
+will create a bash script that you can run to generate a genewise output. I keep the scripts and the output here
+/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/GENEWISE
+from the directory containing all of the bash scripts, you can run all the scripts in a loop like this
+** for i in *.sh; do bash $i; done**
+
+### Step 8 - Create a fasta file containing the allele and new allele pair
+
