@@ -30,7 +30,7 @@ Finish this step by concatenating the EXISTING and NEW allele files
 ### Step 5 - Collect the fasta file for each of the new genes in ALLELE_PAIRS.txt
 [HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for the each of the positions in the ALLELE_PAIRS.txt file corresponding to new genes.  I keep these in a separate directory within the MBL servers /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA 
 You also need to make a list of the fasta file names like this 
-**ls *.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt**
+**ls '*'.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt**
 
 ### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
