@@ -6,10 +6,31 @@ This set of scripts was born from the identification of many genes that did not 
 
 ### Step 1 - extract individual genes
 We begin with a script to identify the genes that don't have an identified allele in either the pairs.alleles or pairs.ohnologues files (I need to create a link to where these files are located) and exports a fasta file for the gene.  It works on an individual scaffolds of the Adineta vaga genome (need a link here) and will output all the fasta files for unpaired genes. [HBCF-gene_and_pair_mining.py](https://github.com/jvineis/HBCF/blob/master/HBCF-gene_and_pair_mining.py)
+I usually make a list of integers from 1-100... called SCAFFOLD_NUMBERS.txt
+and run the command like this
+**for i in `cat SCAFFOLD_NUMBERS.txt`; do HBCF-gene_and_pair_mining.py $i; done**
+
 ### Step 2 - BLAST the genes to the A.vaga genome
 Make a list of the individual fasta files that are produced from step 1. This is a single column text file of the fasta file names - call the file GENES.txt 
 Run a standard BLAST command for each of the fasta files in the list - something like this
 **for i in `cat GENES.txt`; do blastn -db /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.scaffolds.fa -query $i -outfmt 10 -perc_identity 70 -out $i'.blastout'; done**
+then I concatenate all of the BAST files into a single file like this **_cat *.blastout > BLAST_ALL_SCAFFOLDS_ABOVE_10kb.txt_**
 
+### Step 3 - Filter the BLAST output into new ALLELES and OHNOLOGUES.
+Now that we have our hits to the genome, we need to assign a new gene name to the good hits indicating whether or not there was an existing gene call at the position already and whether the gene is a potential allele or ohnologue.  
+[HBCF-filter_blast_for_pair_correcting_test.py](https://github.com/jvineis/HBCF/blob/master/HBCF-filter_blast_for_pair_correcting_test.py) will do this for us.  The output consists of four separate files, two of them are allele files which contains hits that are at least 90% of the length and 93% identity of the unpaired gene ALLELES_NEW_GENES.txt and ALLELS_EXISTING_GENES.txt.  **NEW** genes hit regions where no gene was previously identified and **EXISTING** genes hit regions with a minimum of 1 nt.  **NEW** genes are named with a 002 trailing three numbers. **EXISTING** genes are named with a 501 trailing three numbers.  
+The other two files are OHNO files with the same **NEW** and **EXISTING** convention containing hits that are less than 93% identity but greater than 75% identity and 90% of length.
 
+### Step 4 - Divide the quality BLAST hits into likely Alleles and Ohnologues
+Run [HBCF-alleles_or_ohnologues.py](https://github.com/jvineis/HBCF/blob/master/HBCF-alleles_or_ohnologues.py) on each of the four outputs from [HBCF-filter_blast_for_pair_correcting_test.py](https://github.com/jvineis/HBCF/blob/master/HBCF-filter_blast_for_pair_correcting_test.py) specifying **--number_of_hits 2** when evaluating the Ohnologues. 
 
+Finish this step by concatenating the EXISTING and NEW allele files
+**cat ALLELES_EXISTING_GENES_PAIRS.txt ALLELES_NEW_GENES_PAIRS.txt > ALLELE_PAIRS.txt**
+
+### Step 5 - Collect the fasta file for each of the new genes in ALLELE_PAIRS.txt
+[HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for the each of the positions in the ALLELE_PAIRS.txt file corresponding to new genes.  I keep these in a separate directory within the MBL servers /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA 
+
+### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
+first make a list of the headers for the sequences that you want to retrieve
+**cut –f 1 –d “_” NEW_ALLELES.txt | sort | uniq | sed ‘s/…$/001/g’ > PETIDES_TO_RETRIEVE.txt**
+the use this script to 
