@@ -6,6 +6,10 @@ This set of scripts was born from the identification of many genes that did not 
 
 ### Step 1 - extract individual genes
 We begin with a script to identify the genes that don't have an identified allele in either the pairs.alleles or pairs.ohnologues files (I need to create a link to where these files are located) and exports a fasta file for the gene.  It works on an individual scaffolds of the Adineta vaga genome (need a link here) and will output all the fasta files for unpaired genes. [HBCF-gene_and_pair_mining.py](https://github.com/jvineis/HBCF/blob/master/HBCF-gene_and_pair_mining.py)
-### Step 1 - extract individual 
+### Step 2 - BLAST the genes to the A.vaga genome
+Make a list of the individual fasta files that are produced from step 1. This is a single column text file of the fasta file names - call the file GENES.txt 
+Run a standard BLAST command for each of the fasta files in the list - something like this
+**for i in `cat GENES.txt`; do blastn -db /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.scaffolds.fa -query $i -outfmt 10 -perc_identity 70 -out $i'.blastout'; done**
+
 
 
