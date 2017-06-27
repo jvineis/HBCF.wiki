@@ -65,4 +65,14 @@ from the directory containing all of the bash scripts, you can run all the scrip
     for i in *.sh; do bash $i; done
 
 ### Step 8 - Create a fasta file containing the allele and new allele pair
+[HBCF-new_allele_finder_cds_aligner.py](https://github.com/jvineis/HBCF/blob/master/HBCF-new_allele_finder_cds_aligner.py) is the script that creates the fasta file to run the cds pairwise alignment.  I store the alignments on the mbl server here
 
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/CDS_ALIGNMENT
+
+and you should choose a location to store the CDS fasta files as well. Otherwise things will get out of control messy.
+
+### Step 9 - Align the files with muscle and report each position where there is a mismatch between the two cds sequences
+[HBCF-align_and_report_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-align_and_report_new_alleles.py)
+Then I concatenate the file named **MATCHING_PAIRS_SNPS.txt** with one that I previously created for all pairs detected by the A.vaga consortium and stored it in my consortium file on the MBL servers.
+
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES
