@@ -39,7 +39,7 @@ Finish this step by concatenating the EXISTING and NEW allele files
 
 You also need to make a list of the fasta file names like this 
 
-    ls '*'.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt
+    ls *.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt
 
 ### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
