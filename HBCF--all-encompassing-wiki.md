@@ -14,6 +14,7 @@ and run the command like this
 ### Step 2 - BLAST the genes to the A.vaga genome
 Make a list of the individual fasta files that are produced from step 1. This is a single column text file of the fasta file names - call the file GENES.txt 
 Run a standard BLAST command for each of the fasta files in the list - something like this
+   
     for i in `cat GENES.txt`; do blastn -db /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.scaffolds.fa -query $i -outfmt 10 -perc_identity 70 -out $i'.blastout'; done
 
 then I concatenate all of the BAST files into a single file like this 
