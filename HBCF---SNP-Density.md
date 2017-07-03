@@ -19,6 +19,8 @@ or run it for your whole collection of scaffolds like this
 
     for i in 'cat scaffold_id_list.txt`; do anvi-gen-contigs.db -f 'scaffold_'$i'_.fa' -L 25 -o 'scaffold_'$i'_contigs.db' --skip-mindful-splitting; done
 
-###STEP 3 output a table of basic information about each of the scaffolds
+### STEP 3 output a table of basic information about each of the scaffolds
 
-    for i in `cat scaffold_id_list.txt`; do anvi-export-table 'scaffold_'$i'_contigs.db' 
+    for i in `cat scaffold_id_list.txt`; do anvi-export-table 'scaffold_'$i'_contigs.db' -table splits_basic_info -o 'scaffold_'$i'basic.txt'
+
+### STEP 4  Add the gene position information to the "basic" table 
