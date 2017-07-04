@@ -49,7 +49,7 @@ first make a list of the headers for the sequences that you want to retrieve
 
 Then use [mu-export_contig_by_defline_id.py](https://github.com/jvineis/my_sequence_utilities/blob/master/mu-export_contig_by_defline_id.py) to get the peptide sequence of each of the unpaired (newly paired) alleles.
 
-    for i in `cat PEPTIDES_TO_RETRIEVE.txt`; do python ~/scripts/mu-export-contigs-by-defline.py $i; done
+    for i in `cat PEPTIDES_TO_RETRIEVE.txt`; do python ~/scripts/mu-export-contig-by-defline.py /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.annot.pep.fa $i; done
 
 I keep these peptide sequences in a separate directory here 
 
