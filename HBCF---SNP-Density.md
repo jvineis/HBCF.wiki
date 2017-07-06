@@ -21,6 +21,32 @@ or run it for your whole collection of scaffolds like this
 
 ### STEP 3 output a table of basic information about each of the scaffolds
 
-    for i in `cat scaffold_id_list.txt`; do anvi-export-table 'scaffold_'$i'_contigs.db' -table splits_basic_info -o 'scaffold_'$i'basic.txt'
+    for i in `cat scaffold_id_list.txt`; do anvi-export-table 'scaffold_'$i'_contigs.db' --table splits_basic_info -o 'scaffold_'$i'basic.txt'
 
-### STEP 4  Add the gene position information to the "basic" table 
+### STEP 4  Make a small file containing the genes start and stop for each scaffold.
+
+    [HBCF-genome_filter.py](https://github.com/jvineis/HBCF/blob/master/HBCF-genome-filter.py)
+
+generates a txt file for a scaffold, so you can run it for each of your scaffolds of interest.  I also made the script so that you can select a region of the genome to explore.  I run the script like this to get the full gene list for each scaffold like this.
+
+    for i in `cat scaffold_id_list.txt`; do HBCF-genome_filter.py 'av'$i; done
+
+### STEP 5  Add the gene information to the basic table. 
+First you need a list of the genes in your scaffold and you can make one from the output file produced by [HBCF-genome_filter.py](https://github.com/jvineis/HBCF/blob/master/HBCF-genome-filter.py) like this
+
+    cut -f 1 "scaffold_name"_gene_position_list.txt > "scaffold_name"_GENE_list.txt
+
+Then add the information to the basic table with [HBCF-anvio_add_to_basic_info.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_add_to_basic_info_table.py)
+
+    HBCF-add_to_basic_info_table scaffold_'$i'basic.txt "scaffold_name"_GENE_list.txt 
+
+
+
+### STEP 6 
+
+Then you can run the [HBCF-anvio_assign_variant_positions.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_assign_variant_positions.py) like this (if you don't need to change the source of the snp_positions table) check 
+[HBCF-anvio_assign_variant_positions.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_assign_variant_positions.py) -h for more on this.
+
+    
+
+ 
