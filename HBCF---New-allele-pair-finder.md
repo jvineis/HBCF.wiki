@@ -77,3 +77,8 @@ and you should choose a location to store the CDS fasta files as well. Otherwise
 Then I concatenate the file named **MATCHING_PAIRS_SNPS.txt** with one that I previously created for all pairs detected by the A.vaga consortium and stored it in my consortium file on the MBL servers.
 
     /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES
+
+### Step 10 - Create a new table of genes
+This table is a concatenated list of genes that were identified as "ALLELES_NEW_GENES" and "OHNO_NEW_GENES" with the '/groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/genes.all' file to create a new list of genes here '/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES/genes.all'
+
+    
