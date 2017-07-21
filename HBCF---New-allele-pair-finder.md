@@ -9,17 +9,17 @@ We begin with [HBCF-gene_and_pair_mining.py](https://github.com/jvineis/HBCF/blo
 I usually make a list of integers from 1-100... called SCAFFOLD_NUMBERS.txt
 and run the command like this
 
-    'for i in `cat SCAFFOLD_NUMBERS.txt`; do HBCF-gene_and_pair_mining.py $i; done'
+    for i in `cat SCAFFOLD_NUMBERS.txt`; do HBCF-gene_and_pair_mining.py $i; done
 
 ### Step 2 - BLAST the genes to the A.vaga genome
 Make a list of the individual fasta files that are produced from step 1. This is a single column text file of the fasta file names - call the file GENES.txt 
 Run a standard BLAST command for each of the fasta files in the list - something like this
    
-    `for i in `cat GENES.txt`; do blastn -db /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.scaffolds.fa -query $i -outfmt 10 -perc_identity 70 -out $i'.blastout'; done`
+    for i in `cat GENES.txt`; do blastn -db /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.scaffolds.fa -query $i -outfmt 10 -perc_identity 70 -out $i'.blastout'; done
 
 then I concatenate all of the BAST files into a single file like this 
 
-    `cat *.blastout > BLAST_ALL_SCAFFOLDS_ABOVE_10kb.txt`
+    cat *.blastout > BLAST_ALL_SCAFFOLDS_ABOVE_10kb.txt
 
 ### Step 3 - Filter the BLAST output into new ALLELES and OHNOLOGUES.
 Now that we have our hits to the genome, we need to assign a new gene name to the good hits indicating whether or not there was an existing gene call at the position already and whether the gene is a potential allele or ohnologue.  
@@ -33,44 +33,44 @@ Finish this step by concatenating the EXISTING and NEW allele files
 
     
     
-    `cat ALLELES_EXISTING_GENES_PAIRS.txt ALLELES_NEW_GENES_PAIRS.txt > ALLELE_PAIRS.txt`
+    cat ALLELES_EXISTING_GENES_PAIRS.txt ALLELES_NEW_GENES_PAIRS.txt > ALLELE_PAIRS.txt
 
 ### Step 5 - Collect the fasta file for each of the new genes in ALLELE_PAIRS.txt
 [HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for the each of the positions in the ALLELE_PAIRS.txt file corresponding to new genes.  I keep these in a separate directory within the MBL servers 
 
-    `/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA` 
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA 
 
 You also need to make a list of the fasta file names like this 
 
-    `ls *.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt`
+    ls *.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt
 
 ### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
 
-    `cut –f 1 –d “_” PAIRS_FASTA_FILES.txt | sort | uniq | sed ‘s/…$/001/g’ > PETIDES_TO_RETRIEVE.txt`
+    cut –f 1 –d “_” PAIRS_FASTA_FILES.txt | sort | uniq | sed ‘s/…$/001/g’ > PETIDES_TO_RETRIEVE.txt
 
 Then use [mu-export_contig_by_defline_id.py](https://github.com/jvineis/my_sequence_utilities/blob/master/mu-export_contig_by_defline_id.py) to get the peptide sequence of each of the unpaired (newly paired) alleles.  I run the command from a directory that I create called PEP.  
 
-    `for i in `cat ../PEPTIDES_TO_RETRIEVE.txt`; do python ~/scripts/mu-export-contig-by-defline.py /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.annot.pep.fa $i; done`
+    for i in `cat ../PEPTIDES_TO_RETRIEVE.txt`; do python ~/scripts/mu-export-contig-by-defline.py /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.annot.pep.fa $i; done
 
 I keep these peptide sequences in a separate directory here 
 
-    `/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/PEP`
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/PEP
 
 ### Step 7 - Create a bash script to run genewise 
 [HBCF-create_bash_for_genewise.py](https://github.com/jvineis/HBCF/blob/master/HBCF-create_bash_for_genewise.py) 
 will create a bash script that you can run to generate a genewise output. I keep the scripts and the output here
 
-    `/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/GENEWISE`
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/GENEWISE
 
 from the directory containing all of the bash scripts, you can run all the scripts in a loop like this
 
-    `for i in *.sh; do bash $i; done`
+    for i in *.sh; do bash $i; done
 
 ### Step 8 - Create a fasta file containing the allele and new allele pair
 [HBCF-new_allele_finder_cds_aligner.py](https://github.com/jvineis/HBCF/blob/master/HBCF-new_allele_finder_cds_aligner.py) is the script that creates the fasta file to run the cds pairwise alignment.  I store the alignments on the mbl server here
 
-    `/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/CDS_ALIGNMENT`
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/CDS_ALIGNMENT
 
 and you should choose a location to store the CDS fasta files as well. Otherwise things will get out of control messy.
 
@@ -78,7 +78,7 @@ and you should choose a location to store the CDS fasta files as well. Otherwise
 [HBCF-align_and_report_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-align_and_report_new_alleles.py)
 Then I concatenate the file named **MATCHING_PAIRS_SNPS.txt** with one that I previously created for all pairs detected by the A.vaga consortium and stored it in my consortium file on the MBL servers.
 
-    `/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES`
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES
 
 ### Step 10 - Create a new table of genes
 This table is a concatenated list of genes that were identified as "ALLELES_NEW_GENES" and "OHNO_NEW_GENES" with the '/groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/genes.all' file to create a new list of genes here '/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES/genes.all'
