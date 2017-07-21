@@ -9,7 +9,7 @@ We begin with [HBCF-gene_and_pair_mining.py](https://github.com/jvineis/HBCF/blo
 I usually make a list of integers from 1-100... called SCAFFOLD_NUMBERS.txt
 and run the command like this
 
-    `for i in `cat SCAFFOLD_NUMBERS.txt`; do HBCF-gene_and_pair_mining.py $i; done`
+    'for i in `cat SCAFFOLD_NUMBERS.txt`; do HBCF-gene_and_pair_mining.py $i; done'
 
 ### Step 2 - BLAST the genes to the A.vaga genome
 Make a list of the individual fasta files that are produced from step 1. This is a single column text file of the fasta file names - call the file GENES.txt 
