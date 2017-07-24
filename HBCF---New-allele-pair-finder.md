@@ -27,13 +27,16 @@ Now that we have our hits to the genome, we need to assign a new gene name to th
 The other two files are OHNO files with the same **NEW** and **EXISTING** convention containing hits that are less than 93% identity but greater than 75% identity and 90% of length.  The length and identity thresholds for alleleic and ohnologue assignment are manipulated by the -ohno-idnet, -allelic-ident, and -length flags in [HBCF-filter_blast_for_pair_correcting.py](https://github.com/jvineis/HBCF/blob/master/HBCF-filter_blast_for_pair_correcting_test.py)
 Here is an example of how to run this script.
 
-    python ~/scripts/HBCF-filter_blast_for_pair_correcting.py 
+    python ~/scripts/HBCF-filter_blast_for_pair_correcting.py BLAST_table OUTPUT_DIR -ohno_ident 75 -allelic_ident 90 -length 0.75 
 
-### Step 4 - Divide the quality BLAST hits into likely Alleles and Ohnologues
+Finish this step with a little unix magic and editing.
+
+    
+
+### Step 4 - "OPTIONAL" - Divide the quality BLAST hits into likely Alleles and Ohnologues
 Run [HBCF-alleles_or_ohnologues.py](https://github.com/jvineis/HBCF/blob/master/HBCF-alleles_or_ohnologues.py) on each of the four outputs from [HBCF-filter_blast_for_pair_correcting_test.py](https://github.com/jvineis/HBCF/blob/master/HBCF-filter_blast_for_pair_correcting_test.py) specifying **--number_of_hits 2** when evaluating the Ohnologues. 
 
-Finish this step by concatenating the EXISTING and NEW allele files
-
+Finish this step by concatenating the EXISTING and NEW allele file
     
     
     cat ALLELES_EXISTING_GENES_PAIRS.txt ALLELES_NEW_GENES_PAIRS.txt > ALLELE_PAIRS.txt
