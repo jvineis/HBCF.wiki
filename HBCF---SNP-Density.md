@@ -36,7 +36,7 @@ Add the information to the basic table with [HBCF-anvio_add_to_basic_info.py](ht
 
     
 
-   for i in `cat scaffold_id_list.txt`; do python ~/scripts/HBCF-anvio_add_to_basic_info_table.py 'scaffold_'$i'basic.txt' 'av'$i'_gene_position_list.txt' 'scaffold_'$i'_genes_per_split.txt'
+    for i in `cat scaffold_id_list.txt`; do python ~/scripts/HBCF-anvio_add_to_basic_info_table.py 'scaffold_'$i'basic.txt' 'av'$i'_gene_position_list.txt' 'scaffold_'$i'_genes_per_split.txt'
 
 
 ### STEP 6 
