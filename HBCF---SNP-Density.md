@@ -38,14 +38,18 @@ First you need a list of the genes in your scaffold and you can make one from th
 
 Then add the information to the basic table with [HBCF-anvio_add_to_basic_info.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_add_to_basic_info_table.py)
 
-    HBCF-add_to_basic_info_table scaffold_'$i'basic.txt "scaffold_name"_GENE_list.txt 
-
+    for i in `cat scaffold_id_list.txt`; do python ~/scripts/HBCF-anvio_add_to_basic_info_table.py 'scaffold_'$i'basic.txt' 'av'$i'_gene_position_list.txt' 'scaffold_'$i'_genes_per_split.txt'; done
 
 
 ### STEP 6 
 
 Then you can run the [HBCF-anvio_assign_variant_positions.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_assign_variant_positions.py) like this (if you don't need to change the source of the snp_positions table) check 
 [HBCF-anvio_assign_variant_positions.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_assign_variant_positions.py) -h for more on this.
+
+    for i in `cat av1_GENE_list.txt`; do python ~/scripts/HBCF-anvio_assign_variant_positions.py scaffold_1_genes_per_split.txt $i; done
+
+
+    
 
     
 
