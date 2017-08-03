@@ -32,11 +32,14 @@ generates a txt file for a scaffold, so you can run it for each of your scaffold
     for i in `cat scaffold_id_list.txt`; do HBCF-genome_filter.py 'av'$i; done
 
 ### STEP 5  Add the gene information to the basic table. 
-Add the information to the basic table with [HBCF-anvio_add_to_basic_info.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_add_to_basic_info_table.py)
+First you need a list of the genes in your scaffold and you can make one from the output file produced by [HBCF-genome_filter.py](https://github.com/jvineis/HBCF/blob/master/HBCF-genome-filter.py) like this
 
-    
+    cut -f 1 "scaffold_name"_gene_position_list.txt > "scaffold_name"_GENE_list.txt
 
-    for i in `cat scaffold_id_list.txt`; do python ~/scripts/HBCF-anvio_add_to_basic_info_table.py 'scaffold_'$i'basic.txt' 'av'$i'_gene_position_list.txt' 'scaffold_'$i'_genes_per_split.txt'
+Then add the information to the basic table with [HBCF-anvio_add_to_basic_info.py](https://github.com/jvineis/HBCF/blob/master/HBCF-anvio_add_to_basic_info_table.py)
+
+    HBCF-add_to_basic_info_table scaffold_'$i'basic.txt "scaffold_name"_GENE_list.txt 
+
 
 
 ### STEP 6 
