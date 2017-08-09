@@ -36,12 +36,8 @@ Finish this step with a little unix magic and editing.
 ### Step 4 - "OPTIONAL" - Divide the quality BLAST hits into likely Alleles and Ohnologues
 Run [HBCF-alleles_or_ohnologues.py](https://github.com/jvineis/HBCF/blob/master/HBCF-alleles_or_ohnologues.py) on each of the four outputs from [HBCF-filter_blast_for_pair_correcting_test.py](https://github.com/jvineis/HBCF/blob/master/HBCF-filter_blast_for_pair_correcting_test.py) specifying **--number_of_hits 2** when evaluating the Ohnologues. 
 
-Finish this step by concatenating the EXISTING and NEW allele file
-    
-    
-    cat ALLELES_EXISTING_GENES_PAIRS.txt ALLELES_NEW_GENES_PAIRS.txt > ALLELE_PAIRS.txt
 
-### Step 5 - Collect the fasta file for each of the new genes in ALLELE_PAIRS.txt
+### Step 5 - Collect the fasta file for each of the new genes in ALLELES_EXISTING_GENES.txt and ALLELES_NEW_GENES.txt
 [HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for the each of the positions in the ALLELE_PAIRS.txt file corresponding to new genes.  I keep these in a separate directory within the MBL servers 
 
     /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA 
