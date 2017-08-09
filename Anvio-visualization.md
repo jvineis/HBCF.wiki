@@ -1,13 +1,46 @@
-##1. Build a contigs database
+## 1. Build a contigs database
 Anvio needs this to do anything.  It simply characterizes each of the contigs for GC content etc., and splits the contig into smaller more meaningful units to display.  Here is an example of how to split the contigs and create an anvio database
 
     anvi-gen-contigs-database -f scaffold_1_.fa -L 25 -o CONTIGS.db --skip-mindful-splitting
 
-##2.  Map short reads from the reference to your fasta file.  First you need to create a bowtie index
+## 2.  Map short reads from the reference to your fasta file.  First you need to create a bowtie index
 
     bowtie2-build scaffold_1_.fa scaffold_1
     
-Then map to the reference that you created above like such.
+Then map to the reference that you created above like such for the transcriptome
 
     bowtie2 -x scaffold_1 -1 /workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_001-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_002-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_003-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_004-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_005-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_006-QUALITY_PASSED_R1.fastq -2 /workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_001-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_002-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_003-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_004-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_005-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/Av_NCB_BHL/AvRefT0/minoche/AvT0_006-QUALITY_PASSED_R2.fastq -S scaffold_1_reftranscript.sam &
+
+And like this for the genome
+
+    bowtie2 -x scaffold_1 -1 /groups/rotifer/Avgenome/Illumina/paired_450_fixed_header_R1.fa -2 /groups/rotifer/Avgenome/Illumina/paired_450_fixed_header_R2.fa -S scaffold_1_genomic.sam -f &
+
+## 3. Sam to bam and index the bam file
+First we convert the sam to a bam file keeping only the reads that matched the ref in the bam file
+sam to bam for the transcriptome mapping
+    samtools view -bS -F 4 scaffold_1_reftranscript.sam > scaffold_1_reftranscript.bam
+sam to bam for the dna library mapping
+    samtools view -bS -F 4 scaffold_1_genomic.sam > scaffold_1_genomic.bam
+
+index each of the resulting bam files
+
+    anvi-init-bam scaffold_1_genomic.bam
+    anvi-init-bam scaffold_1_reftranscript.bam
+
+This creates a "sorted.bam" and a "sorted.bam.bai" for each of the bam files.  You can remove the sam and unsorted bam files at this point. 
+
+## Profile each of the bam files against your contigs database
+
+    anvi-profile -c CONTIGS.db -i scaffold_1_reftranscript.bam-sorted.bam -o REF_TRANS-PROFILE -T 30
+    anvi-profile -c CONTIGS.db -i scaffold_1_genomic.bam-sorted.bam -o REF_DNA-PROFILE -T 30
+
+## Merge the profiles 
+
+    anvi-merge *PROFILE/PROFILE.db -c CONTIGS.db -o REF-MERGED
+
+## Export the best table that you ever made
+
+    anvi-export-splits-and-coverages -c CONTIGS.db -p REF-MERGED/PROFILE.db -o splits_coverage --splits-mode
+
+
 
