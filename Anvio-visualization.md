@@ -18,8 +18,11 @@ And like this for the genome
 ## 3. Sam to bam and index the bam file
 First we convert the sam to a bam file keeping only the reads that matched the ref in the bam file
 sam to bam for the transcriptome mapping
+    
     samtools view -bS -F 4 scaffold_1_reftranscript.sam > scaffold_1_reftranscript.bam
+
 sam to bam for the dna library mapping
+
     samtools view -bS -F 4 scaffold_1_genomic.sam > scaffold_1_genomic.bam
 
 index each of the resulting bam files
