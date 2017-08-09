@@ -38,13 +38,15 @@ Run [HBCF-alleles_or_ohnologues.py](https://github.com/jvineis/HBCF/blob/master/
 
 
 ### Step 5 - Collect the fasta file for each of the new genes in ALLELES_EXISTING_GENES.txt and ALLELES_NEW_GENES.txt
-[HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for the each of the positions in the ALLELE_PAIRS.txt file corresponding to new genes.  I keep these in a separate directory within the MBL servers 
+[HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for nucleotide sequence found to match the unpaired gene and a fasta file for the peptide sequence of the unpaired gene (its used later in the genewise step).  You need four directories to keep things clean and orderly.
 
-    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA 
+    mkdir ALLELES_EXISTING_NUC ALLELES_EXISTING_PEP ALLELES_NEW_NUC ALLELES_EXISTING_PEP 
 
-You also need to make a list of the fasta file names like this 
+Then run the script like this for the new genes (allowing for 1Kbp of padding sequence if possible)
 
-    ls *.fa /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/NEW_ALLELES/FASTA > PAIRS_FASTA_FILES.txt
+    python ~/scripts/HBCF-get_fasta_for_new_alleles.py ALLELES_NEW_GENES.txt 1000 -o_dna ALLELES_NEW_NUC -o_pep ALLELES_NEW_PEP/
+
+    python ~/scripts/HBCF-get_fasta_for_new_alleles.py ALLELES_NEW_GENES.txt 1000 -o_dna ALLELES_EXISTING_NUC -o_pep ALLELES_EXISTING_PEP/
 
 ### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
