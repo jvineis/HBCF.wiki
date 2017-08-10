@@ -1,3 +1,5 @@
+## Make sure that you are using Anvio v2.4.0 or greater. BPC users should load module python/3.6.1.. to ensure that the most recent version of anvio v2.4.0 is activated, but this is subject to change in the near future.
+
 ## 1. Build a contigs database
 Anvio needs this to do anything.  It simply characterizes each of the contigs for GC content etc., and splits the contig into smaller more meaningful units to display.  Here is an example of how to split the contigs and create an anvio database
 
@@ -44,6 +46,8 @@ This creates a "sorted.bam" and a "sorted.bam.bai" for each of the bam files.  Y
 ## Export the best table that you ever made
 
     anvi-export-splits-and-coverages -c CONTIGS.db -p REF-MERGED/PROFILE.db -o splits_coverage --splits-mode
+
+##  Combine this with the SNPs table created in 
 
 
 
