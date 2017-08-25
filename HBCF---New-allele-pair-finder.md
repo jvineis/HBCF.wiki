@@ -48,9 +48,9 @@ Then run the script like this for the new genes (allowing for 1Kbp of padding se
 
     python ~/scripts/HBCF-get_fasta_for_new_alleles.py ALLELES_EXISTING_GENES.txt 1000 -o_dna ALLELES_EXISTING_NUC -o_pep ALLELES_EXISTING_PEP/
 
-### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
+### I THIK THIS IS AN OLD STEP THAT WE DON"T NEED ANYMORE Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
-
+    
     cut –f 1 –d “_” PAIRS_FASTA_FILES.txt | sort | uniq | sed ‘s/…$/001/g’ > PETIDES_TO_RETRIEVE.txt
 
 Then use [mu-export_contig_by_defline_id.py](https://github.com/jvineis/my_sequence_utilities/blob/master/mu-export_contig_by_defline_id.py) to get the peptide sequence of each of the unpaired (newly paired) alleles.  I run the command from a directory that I create called PEP.  
