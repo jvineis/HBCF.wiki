@@ -40,13 +40,13 @@ Run [HBCF-alleles_or_ohnologues.py](https://github.com/jvineis/HBCF/blob/master/
 ### Step 5 - Collect the fasta file for each of the new genes in ALLELES_EXISTING_GENES.txt and ALLELES_NEW_GENES.txt
 [HBCF-get_fasta_for_new_alleles.py](https://github.com/jvineis/HBCF/blob/master/HBCF-get_fasta_for_new_alleles.py) will create a fasta file for nucleotide sequence found to match the unpaired gene and a fasta file for the peptide sequence of the unpaired gene (its used later in the genewise step).  You need four directories to keep things clean and orderly.
 
-    mkdir ALLELES_EXISTING_NUC ALLELES_EXISTING_PEP ALLELES_NEW_NUC ALLELES_EXISTING_PEP 
+    mkdir ALLELES_EXISTING_NUC ALLELES_EXISTING_PEP ALLELES_NEW_NUC ALLELES_NEW_PEP 
 
 Then run the script like this for the new genes (allowing for 1Kbp of padding sequence if possible)
 
     python ~/scripts/HBCF-get_fasta_for_new_alleles.py ALLELES_NEW_GENES.txt 1000 -o_dna ALLELES_NEW_NUC -o_pep ALLELES_NEW_PEP/
 
-    python ~/scripts/HBCF-get_fasta_for_new_alleles.py ALLELES_NEW_GENES.txt 1000 -o_dna ALLELES_EXISTING_NUC -o_pep ALLELES_EXISTING_PEP/
+    python ~/scripts/HBCF-get_fasta_for_new_alleles.py ALLELES_EXISTING_GENES.txt 1000 -o_dna ALLELES_EXISTING_NUC -o_pep ALLELES_EXISTING_PEP/
 
 ### Step 6- Collect peptide sequences for each of the genes with potentially new alleles in the ALLELE_PAIRS.txt file for use in the genewise cds/peptide identification.  
 first make a list of the headers for the sequences that you want to retrieve
