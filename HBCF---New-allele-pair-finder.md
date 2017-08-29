@@ -88,7 +88,8 @@ Then I concatenate the file named **MATCHING_PAIRS_SNPS.txt** with one that I pr
 This table is a concatenated list of genes that were identified as "ALLELES_NEW_GENES" and "OHNO_NEW_GENES" with the '/groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/genes.all' file to create a new list of genes here '/workspace/markwelchlab/Haplotype_Based_Conversion_Finder/JOES_CONSORTIUM_FILES/genes.all' I needed to do a few unix steps to get there since I haven't bothered with a script for this yet.  Here are the steps for now.
 
     cut -f 1,2,3,4 /groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/genes.all > genes.all_consortium
-
+    -Adding the ohnologue hits to the genes table is not necessary when looking at allele pairs/snps but may be important 
+    when doing some accounting for the allele and ohnologue pairing.   
     cut -f 3,5,6 ../GENE_AND_PAIR_MINING/L75_A90_O70/OHNO_NEW_GENES.txt > info.ohno
     cut -f 4 ../GENE_AND_PAIR_MINING/L75_A90_O70/OHNO_NEW_GENES.txt | sed 's/scaffold_/av/g' > names.ohno
     paste names.ohno info.ohno > new_ohno
