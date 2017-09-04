@@ -50,15 +50,19 @@ This creates a "sorted.bam" and a "sorted.bam.bai" for each of the bam files.  Y
 ##  Combine this with the SNPs table created in 
 
     cut -f 2,3 splits_coverage/REF_MERGED-COVs.txt > coverages.txt
+
+remove the first row from the coverages.txt file
+
     paste Scaffold_157_introns_and_snps.txt coverages.txt > Anvio_display_layers.txt
 
 ##  Add the scaffold and allele pair information.
 
-      
+      python ~/scripts/HBCF-anvio_add_scaffold_genepair.py Anvio_normal_layers.txt -outfile Anvio_complete_layers.txt
+
 ##  Open in interactive display mode and visualize. 
 something like this
 
-    anvi-interactive -d test1.txt -p profile.db --manual
+    anvi-interactive -d Anvio_complete_layers.txt -p profile.db --manual
 
 
 
