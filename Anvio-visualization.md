@@ -52,7 +52,13 @@ This creates a "sorted.bam" and a "sorted.bam.bai" for each of the bam files.  Y
     cut -f 2,3 splits_coverage/REF_MERGED-COVs.txt > coverages.txt
     paste Scaffold_157_introns_and_snps.txt coverages.txt > Anvio_display_layers.txt
 
+##  Add the scaffold and allele pair information.
+
+      
 ##  Open in interactive display mode and visualize. 
+something like this
+
+    anvi-interactive -d test1.txt -p profile.db --manual
 
 
 
