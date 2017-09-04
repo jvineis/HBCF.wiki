@@ -50,7 +50,7 @@ This creates a "sorted.bam" and a "sorted.bam.bai" for each of the bam files.  Y
 ##  Combine this with the SNPs table created in 
 
     cut -f 2,3 splits_coverage/REF_MERGED-COVs.txt > coverages.txt
-    paste Scaffold_157_introns_and_snps.txt > Anvio_display_layers.txt
+    paste Scaffold_157_introns_and_snps.txt coverages.txt > Anvio_display_layers.txt
 
 ##  Open in interactive display mode and visualize. 
 
