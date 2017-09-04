@@ -110,5 +110,11 @@ cat /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/PAIRS_ONE
 
 cat /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/PAIRS_TWO_SNPS.txt /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/GENE_AND_PAIR_MINING/L75_A90_O70/DNA_ALIGN/PAIRS_TWO_SNPS.txt > PAIRS_TWO_SNPS.txt
 
+###Step 11 - Make a complete table of each gene, scaffold, start, stop, allele pair, allelic scaffold, start and stop 
+
+    python ~/scripts/HBCF-combine_table_info.py -new_alleles ALLELES_NEW_GENES.txt -exist_alleles ALLELES_EXISTING_GENES.txt
+
+The result of the script is a new table located in JOES_CONSORTIUM directory (or any directory that you desire) - called gene_pairs_with_scaffold_info.txt.  
+
 
     
