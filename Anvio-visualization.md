@@ -17,6 +17,16 @@ And like this for the genome
 
     bowtie2 -x scaffold_1 -1 /groups/rotifer/Avgenome/Illumina/paired_450_fixed_header_R1.fa -2 /groups/rotifer/Avgenome/Illumina/paired_450_fixed_header_R2.fa -S scaffold_1_genomic.sam -f &
 
+And like this for the HER transcriptome data
+
+    bowtie2 -x scaffold_1 -1 /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec1-QUALITY_PASSED_R1.fastq, 
+    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec2-QUALITY_PASSED_R1.fastq, 
+    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec3-QUALITY_PASSED_R1.fastq -2 
+    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec1-QUALITY_PASSED_R2.fastq, 
+    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec2-QUALITY_PASSED_R2.fastq, 
+    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec3-QUALITY_PASSED_R2.fastq -S scaffold_1_her.sam &
+
+
 ## 3. Sam to bam and index the bam file
 First we convert the sam to a bam file keeping only the reads that matched the ref in the bam file
 sam to bam for the transcriptome mapping
