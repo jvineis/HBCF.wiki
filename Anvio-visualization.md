@@ -19,12 +19,7 @@ And like this for the genome
 
 And like this for the HER transcriptome data
 
-    bowtie2 -x scaffold_1 -1 /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec1-QUALITY_PASSED_R1.fastq, 
-    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec2-QUALITY_PASSED_R1.fastq, 
-    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec3-QUALITY_PASSED_R1.fastq -2 
-    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec1-QUALITY_PASSED_R2.fastq, 
-    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec2-QUALITY_PASSED_R2.fastq, 
-    /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec3-QUALITY_PASSED_R2.fastq -S scaffold_1_her.sam &
+    bowtie2 -x scaffold_1 -1 /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec1-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec2-QUALITY_PASSED_R1.fastq,/workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec3-QUALITY_PASSED_R1.fastq -2 /workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec1-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec2-QUALITY_PASSED_R2.fastq,/workspace/markwelchlab/HER2015/Rec/Rec/minoche/minocheRec3-QUALITY_PASSED_R2.fastq -S scaffold_1_her.sam &
 
 
 ## 3. Sam to bam and index the bam file
