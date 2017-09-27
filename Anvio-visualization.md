@@ -46,7 +46,7 @@ This creates a "sorted.bam" and a "sorted.bam.bai" for each of the bam files.  Y
 
 ## Merge the profiles 
 
-    anvi-merge *PROFILE/PROFILE.db -c CONTIGS.db -o REF-MERGED
+    anvi-merge *PROFILE/PROFILE.db -c CONTIGS.db -o REF-MERGED --skip-hierarchical-clustering --skip-concoct-binning
 
 ## Export the best table that you ever made
 
