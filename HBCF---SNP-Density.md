@@ -48,7 +48,7 @@ Then you can run the [HBCF-anvio_assign_variant_positions.py](https://github.com
 
     for i in `cat av1_GENE_list.txt`; do python ~/scripts/HBCF-anvio_assign_variant_positions.py scaffold_1_genes_per_split.txt $i; done
     python ~/scripts/HBCF-anvio_assign_variant_positions.py scaffold_1_genes_per_split.txt intron
-    cat *snps_per_split.txt intron_snps_per_split.txt | sort > Scaffold_1_introns_and_snps.txt
+    cat *snps_per_split.txt intron_per_split.txt | sort > Scaffold_1_introns_and_snps.txt
     
    
 
