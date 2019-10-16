@@ -55,13 +55,12 @@ The problem is that many of the SNPs are just not called by the CLC variant call
 We need two different files to do this:
 1. The variant table exported from clc..
    The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample"_mapping.txt
-   #strip off mapping
    
      for i in `cat SAMPLES.txt `; do sed -i 's/ mapping//g' $i'_variant.txt'; done
 
 2.  The BAM files..The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample".bam, sorted, indexed, and depth calculated.
 
-Generating gene conversions from source data:
+## Generating gene conversions from source data:
 
 1.  Sequencing data
 
@@ -86,13 +85,9 @@ Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
 
 This script creates "allele_pairs1.fa" and "allele_pairs2.fa"
 
-6.  independently map the transcriptome
-data to each of these fasta files and run variant detection using CLC.  The params for the mapping and
-the variant detection are up to you.  I used the standard "map reads to reference" with 90% of length and
-97% identity followed by "basic variant detection" with and assumed ploidy of 2.
+6.  independently map the transcriptome data to each of these fasta files and run variant detection using CLC.  The params for the mapping and the variant detection are up to you.  I used the standard "map reads to reference" with 90% of length and 97% identity followed by "basic variant detection" with and assumed ploidy of 2.
 
 7.  Files for each of the variant tables should be exported as "Tab delimited test" from CLC and placed into respective subdirectories "PAIRS_ONE" and "PAIRS_TWO".
-
 
 8. The names of the files must be fixed to repair the dammage done by CLC renaming the gene name.
 To do this you will need to create a "SAMPLES.txt" file that looks like this
@@ -105,19 +100,19 @@ AvT0
 Av31
 Av12
 Av33
+
 The file should be placed into the Parent directory that you created in step 3.
 Run the following script to fix the names.  You need to be within either the PAIRS_ONE or PAIRS_TWO directory
 where your variant tables are located
 
     bash variant_name_change.shx
 
-
 9.  Run the script that identifies variable positions between alleles from the parent directory created
 in step 3
 
     python HBCF-align-and-report-pairs.py “Fasta from step 5” “pairs file from step 5”
 
-    python HBCF-align-and-report-pairs.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
+    e.g. python HBCF-align-and-report-pairs.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
 
 The output of this command is a fasta file and alignment for each of the pairs and the following files needed for HBCF-conversion-finder.py
 “PAIRS_ONE_SNPS.txt” allele_ID, position of SNP, reference, allele1, allele2
@@ -125,7 +120,7 @@ The output of this command is a fasta file and alignment for each of the pairs a
 “MATCHING_PAIRS_SNPS.txt” alleleID_1, position of SNP1, allele1, alleleID_2, position of SNP2, allele1, allele2
 
 
-10.  Run the script that identifies potential conversion events
+10.  Run the script that identifies potential conversion events from the parent directory created in step 3
 
     python HBCF-conversion-finder.py
 
@@ -135,7 +130,6 @@ Here is how it works.
     2. Reads in the text files PAIRS_ONE_SNPS.txt and PAIRS_TWO_SNPS.txt, created by HBCF-align-and-report-pairs.py as 
     dictionaries
     3. Reads in the MATCHING_PAIRS_SNPS.txt and creates a “matching_pairs_one” and a “matching_pairs_two” dictionary.
-
     4. Compare the SNPs found in the pairs file to those detected in the T0, C1, and C3 files.  This operation is carried 
     out for each of the allele pairs using the “PAIRS_ONE_SNPS.txt” dict and the “PAIRS_TWO_SNPS.txt”
     ** ONLY SNPS THAT ARE FOUND IN ALL CONTROLS AND ARE EXPECTED BASED ON THE PAIRS INFORMATION ARE RETURNED.
