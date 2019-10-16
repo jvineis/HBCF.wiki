@@ -38,8 +38,6 @@ The script is run like so:
 
     python HBCF-variant-stats.py /path/to/pairs_one/variants/ /path/to/pairs_two/variants/ path/to/output
 
-
-
 ### HBCF-expected-SNP-count.py
 takes the input from samtools depth
 
@@ -58,10 +56,10 @@ We need two different files to do this:
 1. The variant table exported from clc..
    The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample"_mapping.txt
    #strip off mapping
-   for i in `cat SAMPLES.txt `; do sed -i 's/ mapping//g' $i'_variant.txt'; done
+   
+     for i in `cat SAMPLES.txt `; do sed -i 's/ mapping//g' $i'_variant.txt'; done
 
-2.  The BAM files..
-    The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample".bam, sorted, indexed, and depth calculated.
+2.  The BAM files..The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample".bam, sorted, indexed, and depth calculated.
 
 Generating gene conversions from source data:
 
@@ -77,13 +75,14 @@ Generating gene conversions from source data:
 
 4.  fix the fasta file headers in the following way.
 
-    awk -F '_' '{print $1}' Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa > Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
+    awk -F '_' '{print $1}' Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa > 
+Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
 
-mv Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
+    mv Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
 
 5.  split the fasta file into two separate fasta files representing the two allele pairs
 
-python split_pairs_to_fa.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
+    python split_pairs_to_fa.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
 
 This script creates "allele_pairs1.fa" and "allele_pairs2.fa"
 
@@ -110,15 +109,15 @@ The file should be placed into the Parent directory that you created in step 3.
 Run the following script to fix the names.  You need to be within either the PAIRS_ONE or PAIRS_TWO directory
 where your variant tables are located
 
-bash variant_name_change.shx
+    bash variant_name_change.shx
 
 
 9.  Run the script that identifies variable positions between alleles from the parent directory created
 in step 3
 
-python HBCF-align-and-report-pairs.py “Fasta from step 5” “pairs file from step 5”
+    python HBCF-align-and-report-pairs.py “Fasta from step 5” “pairs file from step 5”
 
-python HBCF-align-and-report-pairs.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
+    python HBCF-align-and-report-pairs.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
 
 The output of this command is a fasta file and alignment for each of the pairs and the following files needed for HBCF-conversion-finder.py
 “PAIRS_ONE_SNPS.txt” allele_ID, position of SNP, reference, allele1, allele2
@@ -128,7 +127,7 @@ The output of this command is a fasta file and alignment for each of the pairs a
 
 10.  Run the script that identifies potential conversion events
 
-python HBCF-conversion-finder.py
+    python HBCF-conversion-finder.py
 
 Here is how it works.
 
