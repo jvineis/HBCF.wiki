@@ -25,10 +25,7 @@ The script is run like so:
     python HBCF-Jaccard.py 
     /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_ONE/ 
     /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_TWO/ 
-    /workspace/markwelchlab/Haplotype_Based_Conversion_Fi
-    nder/TEST_DIR/MAPPING_100_PERCENT/
-
-
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/
 
 ### HBCF-variant-stats.py
 creates a table of tabulated information for each sample. The list includes a count for following variables.
