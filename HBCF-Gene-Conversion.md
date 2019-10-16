@@ -1,63 +1,5 @@
 ## Haplotype Based Conversion Finder for working with Adineta vaga genome and transcriptome.
-The repository contains a group of python scripts to detect gene conversion events that may occur between two A. vaga lines, experiments, libraries.
-There are also scripts for detecting SNPs that could result from experimental manipulation etc.
-Finally, there are a few other scripts that are useful for exploring the A.vaga genome
-
-Here is a rundown of all thats going on with this project:
-
-Summary of each of the HBCF scripts:
-
-### HBCF-conversion-finder.py
-Identifies potential gene conversion events in all samples.  Output is a txt file - 'CONVERSIONS.txt'
-Run it like this
-
-    python HBCF-conversion-finder.py
-
-
-### HBCF-align-and-report-pairs.py
-Creates alignments of each pair and a separate txt file for each alignment - 'PAIRS_ONE_SNPS.txt' and 'PAIRS_TWO_SNPS.txt'
-
-### HBCF-Jaccard.py
-Determines the presence/absence and calculates the jaccard index of expected SNPs for all pairwise comparisons. - 'EXPECTED_SNPS_JACCARD-1.txt' and 'EXPECTED_SNPS_JACCARD-2.txt'
-Also creates a presence/absence for all expected alleles in each sample - 'EXPECTED_SNPS_DETECTED.txt'
-The script is run like so:
-
-    python HBCF-Jaccard.py 
-    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_ONE/ 
-    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_TWO/ 
-    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/
-
-### HBCF-variant-stats.py
-creates a table of tabulated information for each sample. The list includes a count for following variables.
-variants not in alignment, variants in alignment, not in alignment SNV, not in alignment Homozygous, not in alignment MVNV, not in alignment Deletion, not in alignment Insertion, unique SNP not in reference
-"NON-CONVERSION-Better-SNP-count.txt"
-
-Also creates a file for each sample in the output directory called "SAMPLE_NAME_T0_clean_snps.txt" that contains SNP ids not found in the T0 or in the pairs file that are covered above 20X with a min minor allele count of 5.
-
-The script is run like so:
-
-    python HBCF-variant-stats.py /path/to/pairs_one/variants/ /path/to/pairs_two/variants/ path/to/output
-
-### HBCF-expected-SNP-count.py
-takes the input from samtools depth
-
-    samtools depth Av11.bam Av12.bam Av13.bam Av31.bam Av32.bam Av33.bam Av34.bam Av35.bam Av36.bam AvT0.bam AvC1.bam 
-    AvC3.bam > ../PAIRS_TWO_COVERAGE.txt (same for PAIRS_ONE)
-
-and returns the coverage count for allelic snps as three files with three columns called 'ALLELIC_SNPS_WITH_HIGH_COV_(10X),(20X),(30X).txt'.  Column 1 is the sample name, column 2 is the number of allelic snps, column 3 is the number of non-allelic snps
-
-### HBCF-non-allelic-SNP.py
-We ran this at 90 length and 97% identity as well as 100% of length and 97% identity.
-
-What we are trying to do here is filter out all the SNPs that are just background and return the SNPs that potentially result from the experimental desiccation or the bottleneck and found outside the expected "allelic" SNPs.
-The problem is that many of the SNPs are just not called by the CLC variant caller and so we need to be vigilant about the SNPs that we call.  The method right now looks for SNPs that occur in the sample SNP table and returns it as a potential experimentally induced SNP if it is not found in any of the controls "T0", "AvC1", AvC3".  The script also checks to see that the coverage in the control at the position where the SNP was detected in the experimental sample is at least above some value that is defined by the user.
-
-We need two different files to do this:
-1. The variant table exported from clc.. The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample"_mapping.txt
-   
-     for i in `cat SAMPLES.txt `; do sed -i 's/ mapping//g' $i'_variant.txt'; done
-
-2.  The BAM files..The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample".bam, sorted, indexed, and depth calculated.
+The repository contains a group of python scripts to detect gene conversion events that may occur between two A. vaga lines, experiments, libraries.  There are also scripts for detecting SNPs that could result from experimental manipulation etc. Finally, there are a few other scripts that are useful for exploring the A.vaga genome
 
 ## Generating gene conversions from source data:
 
@@ -205,4 +147,62 @@ repeated at some point.
           Create annotated table = Yes
 
 ### 3. Variants for SNP calling were made using the Variant_workflow.
+
+
+# Here is a summary of some of the scripts generally.
+
+### Summary of each of the HBCF scripts:
+
+### HBCF-conversion-finder.py
+Identifies potential gene conversion events in all samples.  Output is a txt file - 'CONVERSIONS.txt'
+Run it like this
+
+    python HBCF-conversion-finder.py
+
+
+### HBCF-align-and-report-pairs.py
+Creates alignments of each pair and a separate txt file for each alignment - 'PAIRS_ONE_SNPS.txt' and 'PAIRS_TWO_SNPS.txt'
+
+### HBCF-Jaccard.py
+Determines the presence/absence and calculates the jaccard index of expected SNPs for all pairwise comparisons. - 'EXPECTED_SNPS_JACCARD-1.txt' and 'EXPECTED_SNPS_JACCARD-2.txt'
+Also creates a presence/absence for all expected alleles in each sample - 'EXPECTED_SNPS_DETECTED.txt'
+The script is run like so:
+
+    python HBCF-Jaccard.py 
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_ONE/ 
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_TWO/ 
+    /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/
+
+### HBCF-variant-stats.py
+creates a table of tabulated information for each sample. The list includes a count for following variables.
+variants not in alignment, variants in alignment, not in alignment SNV, not in alignment Homozygous, not in alignment MVNV, not in alignment Deletion, not in alignment Insertion, unique SNP not in reference
+"NON-CONVERSION-Better-SNP-count.txt"
+
+Also creates a file for each sample in the output directory called "SAMPLE_NAME_T0_clean_snps.txt" that contains SNP ids not found in the T0 or in the pairs file that are covered above 20X with a min minor allele count of 5.
+
+The script is run like so:
+
+    python HBCF-variant-stats.py /path/to/pairs_one/variants/ /path/to/pairs_two/variants/ path/to/output
+
+### HBCF-expected-SNP-count.py
+takes the input from samtools depth
+
+    samtools depth Av11.bam Av12.bam Av13.bam Av31.bam Av32.bam Av33.bam Av34.bam Av35.bam Av36.bam AvT0.bam AvC1.bam 
+    AvC3.bam > ../PAIRS_TWO_COVERAGE.txt (same for PAIRS_ONE)
+
+and returns the coverage count for allelic snps as three files with three columns called 'ALLELIC_SNPS_WITH_HIGH_COV_(10X),(20X),(30X).txt'.  Column 1 is the sample name, column 2 is the number of allelic snps, column 3 is the number of non-allelic snps
+
+### HBCF-non-allelic-SNP.py
+We ran this at 90 length and 97% identity as well as 100% of length and 97% identity.
+
+What we are trying to do here is filter out all the SNPs that are just background and return the SNPs that potentially result from the experimental desiccation or the bottleneck and found outside the expected "allelic" SNPs.
+The problem is that many of the SNPs are just not called by the CLC variant caller and so we need to be vigilant about the SNPs that we call.  The method right now looks for SNPs that occur in the sample SNP table and returns it as a potential experimentally induced SNP if it is not found in any of the controls "T0", "AvC1", AvC3".  The script also checks to see that the coverage in the control at the position where the SNP was detected in the experimental sample is at least above some value that is defined by the user.
+
+We need two different files to do this:
+1. The variant table exported from clc.. The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample"_mapping.txt
+   
+     for i in `cat SAMPLES.txt `; do sed -i 's/ mapping//g' $i'_variant.txt'; done
+
+2.  The BAM files..The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample".bam, sorted, indexed, and depth calculated.
+
 
