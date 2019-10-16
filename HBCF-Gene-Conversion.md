@@ -53,8 +53,7 @@ What we are trying to do here is filter out all the SNPs that are just backgroun
 The problem is that many of the SNPs are just not called by the CLC variant caller and so we need to be vigilant about the SNPs that we call.  The method right now looks for SNPs that occur in the sample SNP table and returns it as a potential experimentally induced SNP if it is not found in any of the controls "T0", "AvC1", AvC3".  The script also checks to see that the coverage in the control at the position where the SNP was detected in the experimental sample is at least above some value that is defined by the user.
 
 We need two different files to do this:
-1. The variant table exported from clc..
-   The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample"_mapping.txt
+1. The variant table exported from clc.. The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample"_mapping.txt
    
      for i in `cat SAMPLES.txt `; do sed -i 's/ mapping//g' $i'_variant.txt'; done
 
@@ -62,34 +61,34 @@ We need two different files to do this:
 
 ## Generating gene conversions from source data:
 
-1.  Sequencing data
+### 1. Sequencing data
 
     /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
 
-2.  Pairs data
+### 2. Pairs data
 
     /groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/only.pairs.alleles
 
-3.  copy the sequence data and pairs data to a new directory.
+### 3. copy the sequence data and pairs data to a new directory.
 
-4.  fix the fasta file headers in the following way.
+### 4. fix the fasta file headers in the following way.
 
     awk -F '_' '{print $1}' Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa > 
 Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
 
     mv Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
 
-5.  split the fasta file into two separate fasta files representing the two allele pairs
+### 5. split the fasta file into two separate fasta files representing the two allele pairs
 
     python split_pairs_to_fa.py Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa only.pairs.alleles
 
 This script creates "allele_pairs1.fa" and "allele_pairs2.fa"
 
-6.  independently map the transcriptome data to each of these fasta files and run variant detection using CLC.  The params for the mapping and the variant detection are up to you.  I used the standard "map reads to reference" with 90% of length and 97% identity followed by "basic variant detection" with and assumed ploidy of 2.
+### 6. independently map the transcriptome data to each of these fasta files and run variant detection using CLC.  The params for the mapping and the variant detection are up to you.  I used the standard "map reads to reference" with 90% of length and 97% identity followed by "basic variant detection" with and assumed ploidy of 2.
 
-7.  Files for each of the variant tables should be exported as "Tab delimited test" from CLC and placed into respective subdirectories "PAIRS_ONE" and "PAIRS_TWO".
+### 7. Files for each of the variant tables should be exported as "Tab delimited test" from CLC and placed into respective subdirectories "PAIRS_ONE" and "PAIRS_TWO".
 
-8. The names of the files must be fixed to repair the dammage done by CLC renaming the gene name.
+### 8. The names of the files must be fixed to repair the dammage done by CLC renaming the gene name.
 To do this you will need to create a "SAMPLES.txt" file that looks like this
 AvC3
 Av13
@@ -107,8 +106,7 @@ where your variant tables are located
 
     bash variant_name_change.shx
 
-9.  Run the script that identifies variable positions between alleles from the parent directory created
-in step 3
+### 9. Run the script that identifies variable positions between alleles from the parent directory created in step 3
 
     python HBCF-align-and-report-pairs.py “Fasta from step 5” “pairs file from step 5”
 
@@ -120,7 +118,7 @@ The output of this command is a fasta file and alignment for each of the pairs a
 “MATCHING_PAIRS_SNPS.txt” alleleID_1, position of SNP1, allele1, alleleID_2, position of SNP2, allele1, allele2
 
 
-10.  Run the script that identifies potential conversion events from the parent directory created in step 3
+### 10. Run the script that identifies potential conversion events from the parent directory created in step 3
 
     python HBCF-conversion-finder.py
 
@@ -162,7 +160,7 @@ I decided to undertake this effort because of the problems associated with high 
 issues that were possibly resulting in inflated SNP calls and unforseen problems related to gene conversion detection.
 
 Here are the steps that I used to attempt to correct this problem
-1.  Remapped and ran a local realignment for the control samples with the following params in CLC
+### 1.  Remapped and ran a local realignment for the control samples with the following params in CLC
 
 Local realignment params:
 realign unaligned ends = NO
@@ -187,7 +185,7 @@ Non-specific match handling = Map randomly
 repeated at some point.
 *** C1, C3, and T0 were not mapped using the MAPPING_WORKFLOW workflow.
 
-2. Variants were called using the simple variant caller using the following params
+### 2. Variants were called using the simple variant caller using the following params
 
    	      Ploidy = 2
           Ignore positions with coverage above = 500,000
@@ -206,5 +204,5 @@ repeated at some point.
           Create track = No
           Create annotated table = Yes
 
-3.  Variants for SNP calling were made using the Variant_workflow.
+### 3. Variants for SNP calling were made using the Variant_workflow.
 
