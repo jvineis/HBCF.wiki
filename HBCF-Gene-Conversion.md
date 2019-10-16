@@ -16,7 +16,7 @@ The repository contains a group of python scripts to detect gene conversion even
 ### 4. fix the fasta file headers in the following way.
 
     awk -F '_' '{print $1}' Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa > 
-Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
+    Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
 
     mv Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
 
