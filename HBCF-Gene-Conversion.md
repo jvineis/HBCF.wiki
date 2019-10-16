@@ -21,6 +21,7 @@ Creates alignments of each pair and a separate txt file for each alignment - 'PA
 Determines the presence/absence and calculates the jaccard index of expected SNPs for all pairwise comparisons. - 'EXPECTED_SNPS_JACCARD-1.txt' and 'EXPECTED_SNPS_JACCARD-2.txt'
 Also creates a presence/absence for all expected alleles in each sample - 'EXPECTED_SNPS_DETECTED.txt'
 The script is run like so:
+
     python HBCF-Jaccard.py 
     /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_ONE/ 
     /workspace/markwelchlab/Haplotype_Based_Conversion_Finder/TEST_DIR/MAPPING_100_PERCENT/PAIRS_TWO/ 
@@ -33,9 +34,11 @@ The script is run like so:
 creates a table of tabulated information for each sample. The list includes a count for following variables.
 variants not in alignment, variants in alignment, not in alignment SNV, not in alignment Homozygous, not in alignment MVNV, not in alignment Deletion, not in alignment Insertion, unique SNP not in reference
 "NON-CONVERSION-Better-SNP-count.txt"
+
 Also creates a file for each sample in the output directory called "SAMPLE_NAME_T0_clean_snps.txt" that contains SNP ids not found in the T0 or in the pairs file that are covered above 20X with a min minor allele count of 5.
 
 The script is run like so:
+
     python HBCF-variant-stats.py /path/to/pairs_one/variants/ /path/to/pairs_two/variants/ path/to/output
 
 
@@ -43,7 +46,8 @@ The script is run like so:
 ### HBCF-expected-SNP-count.py
 takes the input from samtools depth
 
-    samtools depth Av11.bam Av12.bam Av13.bam Av31.bam Av32.bam Av33.bam Av34.bam Av35.bam Av36.bam AvT0.bam AvC1.bam AvC3.bam > ../PAIRS_TWO_COVERAGE.txt (same for PAIRS_ONE)
+    samtools depth Av11.bam Av12.bam Av13.bam Av31.bam Av32.bam Av33.bam Av34.bam Av35.bam Av36.bam AvT0.bam AvC1.bam 
+    AvC3.bam > ../PAIRS_TWO_COVERAGE.txt (same for PAIRS_ONE)
 
 and returns the coverage count for allelic snps as three files with three columns called 'ALLELIC_SNPS_WITH_HIGH_COV_(10X),(20X),(30X).txt'.  Column 1 is the sample name, column 2 is the number of allelic snps, column 3 is the number of non-allelic snps
 
@@ -51,8 +55,7 @@ and returns the coverage count for allelic snps as three files with three column
 We ran this at 90 length and 97% identity as well as 100% of length and 97% identity.
 
 What we are trying to do here is filter out all the SNPs that are just background and return the SNPs that potentially result from the experimental desiccation or the bottleneck and found outside the expected "allelic" SNPs.
-The problem is that many of the SNPs are just not called by the CLC variant caller and so we need to be vigilant about the SNPs that we call.  The method right now looks for SNPs that occur in the sample SNP table and returns it as a potential experimentally
-induced SNP if it is not found in any of the controls "T0", "AvC1", AvC3".  The script also checks to see that the coverage in the control at the position where the SNP was detected in the experimental sample is at least above some value that is defined by the user.
+The problem is that many of the SNPs are just not called by the CLC variant caller and so we need to be vigilant about the SNPs that we call.  The method right now looks for SNPs that occur in the sample SNP table and returns it as a potential experimentally induced SNP if it is not found in any of the controls "T0", "AvC1", AvC3".  The script also checks to see that the coverage in the control at the position where the SNP was detected in the experimental sample is at least above some value that is defined by the user.
 
 We need two different files to do this:
 1. The variant table exported from clc..
@@ -63,20 +66,21 @@ We need two different files to do this:
 2.  The BAM files..
     The raw table needs a name change because it is long and unwieldy.  Each sample is changed to "sample".bam, sorted, indexed, and depth calculated.
 
-
 Generating gene conversions from source data:
 
 1.  Sequencing data
-/groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
+
+    /groups/rotifer/Avgenome/Genoscope/v2/Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
 
 2.  Pairs data
-/groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/only.pairs.alleles
+
+    /groups/rotifer/Avgenome/Genoscope/v2/ConsortiumFiles/only.pairs.alleles
 
 3.  copy the sequence data and pairs data to a new directory.
 
 4.  fix the fasta file headers in the following way.
 
-awk -F '_' '{print $1}' Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa > Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
+    awk -F '_' '{print $1}' Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa > Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa
 
 mv Adineta_vaga_v2.0.annot.transcripts.forAnvio.fix.fa Adineta_vaga_v2.0.annot.transcripts.forAnvio.fa
 
@@ -154,7 +158,7 @@ These SNPs are referred to as cntrl_snps or refs in the code
 
 Using this method.  We collected all the SNPs that represent a potential conversion event.  The steps in the process are as follows
 
-    1.  Create a list of SNPs (deletions and multiple SNPs not included) that occur in the T0, C1, and C2 for allele pair 
+         1.  Create a list of SNPs (deletions and multiple SNPs not included) that occur in the T0, C1, and C2 for allele pair 
     "A" and allele pair "a".  Return only those SNPs that we expect to see based
     an alignment of the two alleles.  This is the list generated by step 9, " PAIRS_ONE_SNPS.txt" / "PAIRS_TWO_SNPS.txt"
     2.  Identify SNPs that are absent from the SNP tables for each of the desiccation experiments (9 total samples) in each 
